@@ -1,0 +1,16 @@
+<div class="flex gap-2">
+  <mat-form-field class="flex-1" appearance="outline">
+    <input
+      type="text"
+      matInput
+      [formControl]="cityControl"
+      [matAutocomplete]="auto"
+      placeholder="Buscar cidade"
+    />
+    <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn.bind(this)" (optionSelected)="onOptionSelected($event.option.value)">
+      <mat-option *ngFor="let option of filteredCities$ | async" [value]="option">
+        {{ option.name }}{{ option.state ? ', ' + option.state : '' }} - {{ option.country }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+</div>

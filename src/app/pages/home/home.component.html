@@ -1,0 +1,33 @@
+<div class="relative min-h-screen flex flex-col items-center justify-center bg-blue-50 p-6 overflow-hidden">
+    <!-- Vídeo de fundo -->
+    <video *ngIf="backgroundVideo" 
+           [src]="backgroundVideo" 
+           autoplay 
+           muted 
+           loop 
+           playsinline
+           class="absolute top-0 left-0 w-full h-full object-cover z-0 blur-md">
+    </video>
+
+    <!-- Card da Search Bar -->
+    <div class="relative z-10 w-full max-w-xl p-4 bg-white bg-opacity-80 shadow-lg rounded-2xl mb-6">
+      <h1 class="text-2xl font-bold text-center mb-6">Previsão do Tempo</h1>
+      <app-search-bar></app-search-bar>
+    </div>
+
+    <!-- Mensagem de erro de localização -->
+    <div *ngIf="locationError" class="relative z-10 w-full max-w-xl p-4 bg-red-100 text-red-700 rounded-2xl mb-6 text-center">
+        {{ locationError }}
+    </div>
+    
+    <!-- Previsão da localização do Usuário -->
+    <div class="relative z-10 w-full max-w-xl p-6">
+      <app-current-weather-card 
+        [weatherData]="localWeather" 
+        title="Clima na sua Localização"
+      >
+      </app-current-weather-card>
+    </div>
+    
+
+</div>

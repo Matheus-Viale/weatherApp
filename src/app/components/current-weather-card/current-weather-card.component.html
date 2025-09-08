@@ -1,0 +1,19 @@
+<div *ngIf="weatherData" class="w-full p-6 bg-blue-200 bg-opacity-80 shadow rounded-2xl text-center">
+    <h2 class="text-xl font-semibold mb-4">{{ title }}</h2>
+    <p *ngIf="!forecastCity" class="text-lg font-semibold mb-2">{{ weatherData.name }}</p>
+    <p *ngIf="forecastCity" class="text-lg font-semibold mb-2">
+        {{ forecastCity.name }}{{ forecastCity.state ? ', ' + forecastCity.state : '' }} - {{ forecastCity.country }}
+    </p>
+    <p class="text-lg capitalize flex items-center justify-center">
+        <img 
+          *ngIf="weatherData.weather[0].icon" 
+          [src]="'https://openweathermap.org/img/wn/' + weatherData.weather[0].icon + '@2x.png'" 
+          alt="weather icon" 
+          class="mr-2"
+        />
+        {{ weatherData.weather[0].description }}
+    </p>
+    <p class="text-lg">Temperatura: {{ weatherData.main.temp }}°C</p>
+    <p class="text-lg">Umidade: {{ weatherData.main.humidity }}%</p>
+    <p class="text-lg">Vento: {{ weatherData.wind.speed }} km/h</p>
+</div>
